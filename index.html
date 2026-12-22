@@ -2,159 +2,280 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>태양광 REC 월별 수익 계산기</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="태양광 수익계산기" />
+  <title>태양광 발전수익 통합 시뮬레이터 (REC · SMP)</title>
+  <link id="faviconLink" rel="icon" type="image/png" />
+  <link id="appleTouchIconLink" rel="apple-touch-icon" />
+  <link id="manifestLink" rel="manifest" />
   <style>
     :root {
       --primary: #0f172a;
-      --accent: #16a34a;
-      --accent-bg: #f0fdf4;
-      --blue: #2563eb;
+      --primary-sub: #1e293b;
+      --rec-main: #16a34a;
+      --rec-dark: #14532d;
+      --rec-bg: #f0fdf4;
+      --rec-border: #86efac;
+      --smp-main: #2563eb;
+      --smp-dark: #1e3a8a;
+      --smp-bg: #eff6ff;
+      --smp-border: #93c5fd;
       --amber: #d97706;
       --amber-bg: #fffbeb;
       --border: #e2e8f0;
-      --bg: #f8fafc;
+      --bg: #f1f5f9;
       --text: #1e293b;
       --muted: #64748b;
     }
+
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Malgun Gothic", sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
     }
+
     body {
       background: var(--bg);
       color: var(--text);
-      padding: 20px 14px 40px;
-    }
-    .app-wrap {
-      max-width: 560px;
-      margin: 0 auto;
-    }
-    /* 상단 헤더 */
-    .header {
-      background: var(--primary);
-      color: #fff;
-      padding: 22px 20px;
-      border-radius: 16px;
-      margin-bottom: 16px;
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
-    }
-    .badge {
-      display: inline-block;
-      background: rgba(34, 197, 94, 0.2);
-      color: #4ade80;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 99px;
-      margin-bottom: 8px;
-    }
-    .header h1 {
-      font-size: 21px;
-      font-weight: 800;
-      letter-spacing: -0.4px;
-      margin-bottom: 4px;
-    }
-    .header p {
-      font-size: 13px;
-      color: #94a3b8;
+      padding-top: 118px;
+      padding-bottom: 48px;
+      line-height: 1.55;
+      word-break: keep-all;
     }
 
-    /* 실시간 종가 배너 */
-    .ticker-bar {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 16px;
-      margin-bottom: 16px;
+    /* 1. 홈페이지형 상단 고정 네비게이션 바 (GNB) */
+    .top-navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: var(--primary);
+      color: #fff;
+      z-index: 1000;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.22);
+    }
+
+    .nav-upper {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 12px 16px 10px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
+      gap: 10px;
     }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 16.5px;
+      font-weight: 900;
+      letter-spacing: -0.4px;
+      color: #fff;
+      line-height: 1.3;
+    }
+
+    .brand-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #f59e0b, #16a34a);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .install-btn {
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 7px 13px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      line-height: 1.2;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.35);
+    }
+
+    .install-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* 상단 메인 메뉴 탭 (REC / SMP 전환) */
+    .nav-tabs {
+      max-width: 640px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--primary-sub);
+      padding: 4px 12px 0;
+      gap: 6px;
+    }
+
+    .nav-tab {
+      background: transparent;
+      color: #94a3b8;
+      border: none;
+      padding: 11px 10px 12px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      transition: all 0.18s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      line-height: 1.3;
+    }
+
+    .nav-tab .tab-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #64748b;
+    }
+
+    .nav-tab.active-rec {
+      color: #4ade80;
+      border-bottom-color: #4ade80;
+      background: rgba(74, 222, 128, 0.08);
+      border-radius: 10px 10px 0 0;
+    }
+    .nav-tab.active-rec .tab-dot {
+      background: #4ade80;
+      box-shadow: 0 0 8px #4ade80;
+    }
+
+    .nav-tab.active-smp {
+      color: #60a5fa;
+      border-bottom-color: #60a5fa;
+      background: rgba(96, 165, 250, 0.08);
+      border-radius: 10px 10px 0 0;
+    }
+    .nav-tab.active-smp .tab-dot {
+      background: #60a5fa;
+      box-shadow: 0 0 8px #60a5fa;
+    }
+
+    /* 본문 컨테이너 */
+    .app-wrap {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 0 12px;
+    }
+
+    /* 서브 배너 (시크릿 3연속 터치 시 설정창 오픈) */
+    .ticker-bar {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      user-select: none;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+    }
+
     .ticker-left {
       display: flex;
       align-items: center;
       gap: 8px;
       font-size: 13px;
       font-weight: 700;
+      color: var(--text);
+      line-height: 1.4;
     }
+
     .live-dot {
-      width: 8px;
-      height: 8px;
-      background: var(--accent);
+      width: 9px;
+      height: 9px;
+      background: var(--rec-main);
       border-radius: 50%;
-      display: inline-block;
+      flex-shrink: 0;
       box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.2);
     }
+
     .ticker-price {
       font-size: 17px;
       font-weight: 900;
-      color: var(--blue);
-    }
-    .api-toggle-btn {
-      background: #f1f5f9;
-      border: 1px solid #cbd5e1;
-      color: #475569;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 8px;
-      border-radius: 6px;
-      cursor: pointer;
+      color: var(--smp-main);
+      line-height: 1.4;
+      white-space: nowrap;
     }
 
-    /* API 설정 패널 (접이식) */
+    /* 시크릿 관리자 설정 패널 (기본 숨김) */
     .api-panel {
       display: none;
       background: #fff;
-      border: 1px dashed #94a3b8;
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 16px;
-      font-size: 12px;
+      border: 2px dashed #475569;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+      font-size: 12.5px;
+      line-height: 1.5;
     }
     .api-panel.active {
       display: block;
     }
     .api-panel input {
       width: 100%;
-      padding: 8px 10px;
+      padding: 10px 12px;
       margin: 6px 0;
       border: 1px solid #cbd5e1;
-      border-radius: 6px;
-      font-size: 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      line-height: 1.4;
     }
     .api-btn {
-      background: var(--blue);
+      background: var(--smp-main);
       color: #fff;
       border: none;
-      padding: 7px 12px;
-      border-radius: 6px;
+      padding: 9px 14px;
+      border-radius: 8px;
       font-weight: 700;
-      font-size: 12px;
+      font-size: 12.5px;
       cursor: pointer;
+      white-space: nowrap;
     }
 
     /* 카드 공통 */
     .card {
       background: #fff;
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
-      margin-bottom: 16px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
-    }
-    .card-title {
-      font-size: 15px;
-      font-weight: 800;
+      border-radius: 18px;
+      padding: 20px 16px;
       margin-bottom: 14px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    }
+
+    .card-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      margin-bottom: 15px;
       color: var(--primary);
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      line-height: 1.4;
     }
     .card-title span.sub {
       font-size: 12px;
@@ -162,146 +283,202 @@
       color: var(--muted);
     }
 
-    /* 입력 컨트롤 */
+    /* 입력 컨트롤 (수평 정렬 & 글자 잘림 완벽 방지) */
     .input-group {
       margin-bottom: 14px;
-    }
-    .input-group:last-child {
-      margin-bottom: 0;
     }
     .input-label {
       display: block;
       font-size: 13px;
       font-weight: 700;
-      margin-bottom: 6px;
+      margin-bottom: 7px;
       color: #334155;
+      line-height: 1.4;
     }
     .input-row {
       display: flex;
-      gap: 8px;
+      gap: 10px;
       align-items: center;
     }
     .input-main {
       width: 100%;
+      min-height: 52px;
       padding: 12px 14px;
-      font-size: 18px;
-      font-weight: 800;
+      font-size: 21px;
+      font-weight: 900;
+      line-height: 1.4;
       border: 2px solid #f59e0b;
       background: #fffbeb;
-      border-radius: 10px;
+      border-radius: 12px;
       color: var(--primary);
       outline: none;
     }
     .input-main:focus {
-      border-color: var(--blue);
+      border-color: var(--smp-main);
       background: #fff;
+    }
+    .unit {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--muted);
+      min-width: 44px;
+      line-height: 1.4;
+    }
+
+    /* 좌우 높이 100% 수평 일치 그리드 */
+    .select-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      align-items: end;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 370px) {
+      .select-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .select-grid .input-group {
+      margin-bottom: 0 !important;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
     }
     select.input-select {
       width: 100%;
-      padding: 11px 12px;
+      min-height: 48px;
+      padding: 11px 30px 11px 12px;
       font-size: 14px;
       font-weight: 700;
+      line-height: 1.45;
       border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      background: #f8fafc;
+      border-radius: 12px;
+      background-color: #f8fafc;
       color: var(--primary);
-    }
-    .unit {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--muted);
-      min-width: 45px;
+      outline: none;
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23334155' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      background-size: 15px;
     }
 
     /* 기상청 데이터 뱃지 */
     .kma-box {
       background: #f1f5f9;
-      border-radius: 10px;
-      padding: 10px 14px;
-      margin-top: 10px;
+      border-radius: 12px;
+      padding: 12px 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
       font-size: 13px;
+      line-height: 1.45;
     }
     .kma-box strong {
-      color: var(--blue);
-      font-size: 14px;
+      color: var(--smp-main);
+      font-size: 13.5px;
+      font-weight: 800;
     }
 
-    /* 결과 대시보드 */
+    /* 메인 수익 하이라이트 박스 */
     .result-hero {
-      background: var(--accent-bg);
-      border: 2px solid #86efac;
-      border-radius: 14px;
-      padding: 18px;
+      border-radius: 16px;
+      padding: 20px 16px;
       text-align: center;
       margin-bottom: 14px;
     }
+    .result-hero.theme-rec {
+      background: var(--rec-bg);
+      border: 2px solid var(--rec-border);
+    }
+    .result-hero.theme-smp {
+      background: var(--smp-bg);
+      border: 2px solid var(--smp-border);
+    }
     .result-hero .r-label {
       font-size: 13px;
-      font-weight: 700;
-      color: #15803d;
-      margin-bottom: 4px;
+      font-weight: 800;
+      margin-bottom: 6px;
+      line-height: 1.4;
     }
+    .theme-rec .r-label { color: #15803d; }
+    .theme-smp .r-label { color: #1d4ed8; }
+
     .result-hero .r-price {
-      font-size: 30px;
+      font-size: clamp(26px, 7vw, 32px);
       font-weight: 900;
-      color: #14532d;
       letter-spacing: -0.5px;
+      line-height: 1.35;
+      padding: 2px 0;
     }
+    .theme-rec .r-price { color: var(--rec-dark); }
+    .theme-smp .r-price { color: var(--smp-dark); }
+
     .result-hero .r-sub {
       font-size: 12.5px;
-      color: #166534;
-      margin-top: 4px;
-      font-weight: 600;
+      margin-top: 6px;
+      font-weight: 700;
+      line-height: 1.45;
     }
+    .theme-rec .r-sub { color: #166534; }
+    .theme-smp .r-sub { color: #1e40af; }
 
+    /* 2x2 지표 그리드 */
     .stat-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
     .stat-box {
       background: #f8fafc;
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 13px 14px;
+      border-radius: 14px;
+      padding: 14px;
     }
     .stat-box .s-title {
       font-size: 12px;
       color: var(--muted);
-      font-weight: 600;
-      margin-bottom: 4px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      line-height: 1.4;
     }
     .stat-box .s-val {
-      font-size: 18px;
+      font-size: clamp(16px, 4.5vw, 19px);
       font-weight: 800;
       color: var(--primary);
+      line-height: 1.4;
+      padding-bottom: 1px;
     }
-    .stat-box.highlight-rec {
+    .stat-box.highlight-blue {
       background: #eff6ff;
       border-color: #bfdbfe;
     }
-    .stat-box.highlight-rec .s-val {
-      color: var(--blue);
+    .stat-box.highlight-blue .s-val {
+      color: var(--smp-main);
     }
 
-    /* 자투리 이월 프로그레스 바 */
+    /* 자투리 이월 게이지 */
     .carry-card {
       background: var(--amber-bg);
       border: 1px solid #fde68a;
-      border-radius: 12px;
-      padding: 14px;
+      border-radius: 14px;
+      padding: 15px;
     }
     .carry-header {
       display: flex;
       justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
       font-size: 13px;
       font-weight: 800;
       color: #92400e;
       margin-bottom: 8px;
+      line-height: 1.4;
     }
     .progress-track {
       width: 100%;
@@ -310,7 +487,7 @@
       border-radius: 99px;
       overflow: hidden;
       border: 1px solid #fcd34d;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
     .progress-fill {
       height: 100%;
@@ -319,104 +496,216 @@
       transition: width 0.3s ease;
     }
     .carry-desc {
-      font-size: 12px;
+      font-size: 12.5px;
       color: #b45309;
-      line-height: 1.4;
+      line-height: 1.55;
     }
 
-    /* 하단 설명 문구 */
+    /* 연간 및 장기(1년/5년/10년/20년) 분석 테이블 */
+    .table-wrap {
+      overflow-x: auto;
+    }
+    table.period-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: center;
+      font-size: 13px;
+    }
+    table.period-table th,
+    table.period-table td {
+      border: 1px solid #cbd5e1;
+      padding: 10px 6px;
+      line-height: 1.4;
+    }
+    table.period-table th {
+      background: #f1f5f9;
+      color: #1e293b;
+      font-weight: 800;
+    }
+    table.period-table tr.row-strong td {
+      background: #f0fdf4;
+      color: #14532d;
+      font-weight: 900;
+    }
+    table.period-table tr.row-strong-smp td {
+      background: #eff6ff;
+      color: #1e3a8a;
+      font-weight: 900;
+    }
+
+    /* 하단 번호별 상세 설명 카드 */
     .desc-card {
       background: #fff;
       border: 1px solid var(--border);
       border-left: 5px solid var(--primary);
-      border-radius: 12px;
-      padding: 18px;
+      border-radius: 16px;
+      padding: 20px 18px;
       font-size: 13px;
-      line-height: 1.6;
+      line-height: 1.65;
       color: #334155;
     }
     .desc-card h3 {
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 14px;
+      line-height: 1.4;
+    }
+    .num-list {
+      list-style: none;
+    }
+    .num-item {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 12px;
+      align-items: flex-start;
+    }
+    .num-item:last-child {
+      margin-bottom: 0;
+    }
+    .num-badge {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .num-content {
+      flex: 1;
+      line-height: 1.6;
+    }
+    .num-content strong {
+      color: #0f172a;
+      font-weight: 800;
+    }
+
+    /* 앱 설치 안내 모달 (iOS/PC 안내용) */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.show {
+      display: flex;
+    }
+    .modal-box {
+      background: #fff;
+      max-width: 400px;
+      width: 100%;
+      border-radius: 18px;
+      padding: 22px 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    }
+    .modal-title {
+      font-size: 17px;
+      font-weight: 900;
       color: var(--primary);
       margin-bottom: 10px;
     }
-    .desc-card ul {
-      list-style: none;
+    .modal-body {
+      font-size: 13.5px;
+      color: #334155;
+      line-height: 1.6;
+      margin-bottom: 16px;
     }
-    .desc-card li {
-      margin-bottom: 8px;
-      padding-left: 14px;
-      position: relative;
-    }
-    .desc-card li::before {
-      content: "•";
-      position: absolute;
-      left: 0;
-      color: var(--accent);
-      font-weight: 900;
-    }
-    .desc-card li:last-child {
-      margin-bottom: 0;
+    .modal-close {
+      width: 100%;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
     }
   </style>
 </head>
 <body>
-  <div class="app-wrap">
-    <!-- 상단 타이틀 -->
-    <div class="header">
-      <span class="badge">한전 SMP 수익 외 별도 보너스 수익</span>
-      <h1>태양광 REC 월별 수익 계산기</h1>
-      <p>정남향 표준 · 기상청 월별 일조시간 및 전력거래소 직전 종가 반영</p>
+  <!-- 홈페이지형 상단 네비게이션 바 -->
+  <header class="top-navbar">
+    <div class="nav-upper">
+      <div class="brand-logo">
+        <span class="brand-icon">☀️</span>
+        <span>태양광 수익 시뮬레이터</span>
+      </div>
+      <button type="button" class="install-btn" id="installAppBtn" onclick="triggerInstallApp()">
+        📲 앱 설치
+      </button>
     </div>
+    <nav class="nav-tabs">
+      <button type="button" class="nav-tab active-rec" id="tabBtnRec" onclick="switchMode('REC')">
+        <span class="tab-dot"></span>
+        <span>REC 추가수익 계산기</span>
+      </button>
+      <button type="button" class="nav-tab" id="tabBtnSmp" onclick="switchMode('SMP')">
+        <span class="tab-dot"></span>
+        <span>SMP 기본수익 계산기</span>
+      </button>
+    </nav>
+  </header>
 
-    <!-- 전력거래소 직전 개장일 종가 표시 바 -->
-    <div class="ticker-bar">
+  <main class="app-wrap">
+    <!-- 상단 기준단가 배너 (연속 3번 터치 시 관리자 설정창 오픈) -->
+    <div class="ticker-bar" onclick="handleSecretTap()">
       <div class="ticker-left">
-        <span class="live-dot"></span>
-        <span id="closeDateText">전력거래소 직전 개장일(12/17 목) 종가</span>
+        <span class="live-dot" id="liveDot"></span>
+        <span id="tickerTitleText">전력거래소 직전 개장일 종가 기준</span>
       </div>
-      <div style="display:flex; align-items:center; gap:8px;">
-        <span class="ticker-price" id="closePriceDisplay">68,400원</span>
-        <button class="api-toggle-btn" onclick="toggleApiPanel()">단가/API 설정</button>
+      <div>
+        <span class="ticker-price" id="tickerPriceText">68,400원 / REC</span>
       </div>
     </div>
 
-    <!-- 공공데이터포털 실시간 API 연동 및 수동 변경 패널 -->
+    <!-- [시크릿 관리자 설정 패널] 상단 단가 바를 3번 연속 터치했을 때만 열림 -->
     <div class="api-panel" id="apiPanel">
-      <strong>⚡ 전력거래소 실시간 종가 연동 (공공데이터포털 OpenAPI)</strong>
-      <p style="color:#64748b; margin-top:2px;">
-        공공데이터포털(data.go.kr) '한국전력거래소_REC 현물시장 정보' 일반 인증키(Decoding)를 입력하면 실시간 종가(clsPrc)를 불러옵니다.
+      <strong>🔒 [관리자 전용] 실시간 API 연동 및 기준단가 설정</strong>
+      <p style="color:#64748b; margin-top:4px;">
+        공공데이터포털(data.go.kr) 인증키 입력 또는 REC·SMP 기준단가를 수동 조정할 수 있습니다.
       </p>
-      <input type="text" id="apiKeyInput" placeholder="공공데이터포털 서비스키 입력 (선택사항)" />
-      <div style="display:flex; gap:6px; align-items:center; margin-top:4px;">
-        <button class="api-btn" onclick="fetchLiveRecPrice()">실시간 종가 불러오기</button>
-        <span style="color:#64748b;">또는 직접 입력:</span>
-        <input type="number" id="manualPriceInput" value="68400" step="100" style="width:110px; margin:0; font-weight:700;" oninput="updateManualPrice()" />
-        <span>원</span>
+      <input type="text" id="apiKeyInput" placeholder="공공데이터포털 일반 인증키(Decoding) 입력" />
+      <div style="display:flex; gap:8px; align-items:center; margin-top:6px; flex-wrap:wrap;">
+        <button type="button" class="api-btn" onclick="fetchLiveRecPrice()">REC 실시간 종가 호출</button>
+        <span style="color:#64748b; font-weight:700;">REC 종가(원):</span>
+        <input type="number" id="manualRecInput" value="68400" step="100" inputmode="numeric" style="width:110px; margin:0; font-weight:800;" oninput="updateManualPrices()" />
+        <span style="color:#64748b; font-weight:700;">SMP 단가(원/kWh):</span>
+        <input type="number" id="manualSmpInput" value="112.5" step="0.1" inputmode="decimal" style="width:95px; margin:0; font-weight:800;" oninput="updateManualPrices()" />
       </div>
-      <div id="apiStatusMsg" style="margin-top:6px; color:#2563eb; font-weight:600;"></div>
+      <div id="apiStatusMsg" style="margin-top:8px; color:#2563eb; font-weight:700;"></div>
     </div>
 
-    <!-- 1. 입력 카드 (발전소 용량 kWp 단일 중심) -->
+    <!-- 1. 공통 발전소 조건 입력 카드 -->
     <div class="card">
       <div class="card-title">
         <span>1. 발전소 조건 입력</span>
-        <span class="sub">정남향 표준 · 모듈/인버터 생략</span>
+        <span class="sub">정남향 표준 · 설비용량 기준</span>
       </div>
 
       <div class="input-group">
         <label class="input-label" for="kwpInput">발전소 설비용량 (kWp)</label>
         <div class="input-row">
-          <input type="number" id="kwpInput" class="input-main" value="63.7" step="0.1" min="1" oninput="calculate()" />
+          <input type="number" id="kwpInput" class="input-main" value="63.7" step="0.1" min="1" inputmode="decimal" oninput="calculate()" />
           <span class="unit">kWp</span>
         </div>
       </div>
 
-      <div class="stat-grid" style="margin-bottom:0;">
+      <div class="select-grid">
         <div class="input-group">
           <label class="input-label" for="monthSelect">조회 월 선택 (기상청 데이터)</label>
           <select id="monthSelect" class="input-select" onchange="calculate()">
+            <option value="0" selected>★ 연평균 (월평균 기준)</option>
             <option value="1">1월 (동절기)</option>
             <option value="2">2월 (초봄)</option>
             <option value="3">3월 (봄)</option>
@@ -428,12 +717,11 @@
             <option value="9">9월 (가을)</option>
             <option value="10">10월 (가을 청명)</option>
             <option value="11">11월 (초겨울)</option>
-            <option value="12" selected>12월 (동절기)</option>
-            <option value="0">★ 연평균 (월평균 기준)</option>
+            <option value="12">12월 (동절기)</option>
           </select>
         </div>
 
-        <div class="input-group">
+        <div class="input-group" id="weightGroupWrap">
           <label class="input-label" for="weightSelect">설치 유형 (REC 가중치)</label>
           <select id="weightSelect" class="input-select" onchange="calculate()">
             <option value="1.5" selected>건물·창고 지붕 (1.5)</option>
@@ -444,156 +732,403 @@
       </div>
 
       <div class="kma-box">
-        <span id="kmaLabel">🌤️ 기상청 최근 통계 기준 12월 평균 발전시간</span>
-        <strong id="kmaSunHours">일 3.10 시간 (월 31일)</strong>
+        <span id="kmaLabel">🌤️ 기상청 최근 통계 기준 [연평균] 발전시간</span>
+        <strong id="kmaSunHours">일 3.60 시간 (월 30.4일)</strong>
       </div>
     </div>
 
-    <!-- 2. 시뮬레이션 결과 카드 -->
-    <div class="card">
-      <div class="card-title">
-        <span id="resultCardTitle">2. 당월 REC 발생 및 판매수익 결과</span>
-        <span class="sub">1,000kWh당 1 REC 발급</span>
+    <!-- ==========================================
+         [모드 A] REC 추가수익 계산기 뷰
+         ========================================== -->
+    <div id="viewRec">
+      <!-- REC 월간 수익 카드 -->
+      <div class="card">
+        <div class="card-title">
+          <span id="recMonthlyTitle">2. [월 기준] REC 발생 및 추가 판매수익</span>
+          <span class="sub">환산 1,000kWh당 1 REC</span>
+        </div>
+
+        <div class="result-hero theme-rec">
+          <div class="r-label">당월 즉시 판매 가능한 REC 추가 수익 (공급가액)</div>
+          <div class="r-price" id="recMonthlyCash">615,600 원</div>
+          <div class="r-sub" id="recMonthlyVat">부가세(10%) 포함 실입금액: 677,160 원 (이월 적립가치 +21,854원 별도)</div>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-box">
+            <div class="s-title">① 당월 실제 예상 발전량</div>
+            <div class="s-val" id="recGenKwh">6,213 kWh</div>
+          </div>
+          <div class="stat-box">
+            <div class="s-title">② 가중치 적용 환산량</div>
+            <div class="s-val" id="recWeightedKwh">9,320 kWh</div>
+          </div>
+          <div class="stat-box highlight-blue">
+            <div class="s-title">③ 당월 실제 발급 REC</div>
+            <div class="s-val" id="recIssuedCount">9 개 (REC)</div>
+          </div>
+          <div class="stat-box">
+            <div class="s-title">④ 다음 달로 이월되는 양</div>
+            <div class="s-val" id="recCarryKwh" style="color:#d97706;">320 kWh</div>
+          </div>
+        </div>
+
+        <div class="carry-card">
+          <div class="carry-header">
+            <span>🔄 다음 달로 자동 이월되는 자투리 전력량</span>
+            <span id="recCarryPercent">320 / 1,000 kWh (0.32 REC분)</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="recCarryBar"></div>
+          </div>
+          <div class="carry-desc" id="recCarryExplain">
+            당월 환산량 중 <strong>9,000 kWh</strong>는 즉시 <strong>9 REC</strong>로 발급되어 현금화되며, 남은 자투리 <strong>320 kWh</strong>는 소멸되지 않고 다음 달로 자동 이월됩니다.
+          </div>
+        </div>
       </div>
 
-      <!-- 당월 판매 수익 강조 -->
-      <div class="result-hero">
-        <div class="r-label" id="heroLabel">당월 즉시 판매 가능한 REC 추가 수익 (공급가액)</div>
-        <div class="r-price" id="monthlyCashRevenue">547,200 원</div>
-        <div class="r-sub" id="monthlyVatText">부가세(10%) 포함 실입금액: 601,920 원 (이월 적립 가치 +46,957원 별도)</div>
+      <!-- REC 연간 및 장기(1년/5년/10년/20년) 수익 카드 -->
+      <div class="card">
+        <div class="card-title">
+          <span>3. [연 기준] 연간 및 장기 REC 누적 수익</span>
+          <span class="sub">자투리 이월분 100% 합산 반영</span>
+        </div>
+
+        <div class="stat-grid" style="margin-bottom:12px;">
+          <div class="stat-box">
+            <div class="s-title">연간 총 실제 발전량</div>
+            <div class="s-val" id="recYearGen">74,556 kWh</div>
+          </div>
+          <div class="stat-box highlight-blue">
+            <div class="s-title">연간 총 발급 REC (이월포함)</div>
+            <div class="s-val" id="recYearCount">총 111 개 (+834kWh)</div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="period-table">
+            <thead>
+              <tr>
+                <th>구분</th>
+                <th>1년 합계</th>
+                <th>5년 누적</th>
+                <th>10년 누적</th>
+                <th>20년 누적</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>환산 발전량</strong></td>
+                <td id="recTblGen1">111,834 kWh</td>
+                <td id="recTblGen5">559,170 kWh</td>
+                <td id="recTblGen10">1,118,340 kWh</td>
+                <td id="recTblGen20">2,236,680 kWh</td>
+              </tr>
+              <tr>
+                <td><strong>발급 REC</strong></td>
+                <td id="recTblCnt1">111 개</td>
+                <td id="recTblCnt5">559 개</td>
+                <td id="recTblCnt10">1,118 개</td>
+                <td id="recTblCnt20">2,236 개</td>
+              </tr>
+              <tr class="row-strong">
+                <td><strong>REC 수익(원)</strong></td>
+                <td id="recTblRev1">7,649,445</td>
+                <td id="recTblRev5">38,247,228</td>
+                <td id="recTblRev10">76,494,456</td>
+                <td id="recTblRev20">152,988,912</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
 
-      <!-- 4대 핵심 지표 -->
-      <div class="stat-grid">
-        <div class="stat-box">
-          <div class="s-title">① 당월 실제 예상 발전량</div>
-          <div class="s-val" id="resGenKwh">5,451 kWh</div>
-        </div>
-        <div class="stat-box">
-          <div class="s-title">② 가중치 적용 환산량</div>
-          <div class="s-val" id="resWeightedKwh">8,177 kWh</div>
-        </div>
-        <div class="stat-box highlight-rec">
-          <div class="s-title">③ 당월 실제 발급 REC</div>
-          <div class="s-val" id="resIssuedRec">8 개 (REC)</div>
-        </div>
-        <div class="stat-box">
-          <div class="s-title">④ 다음 달로 이월되는 양</div>
-          <div class="s-val" id="resCarryKwh" style="color:#d97706;">177 kWh</div>
-        </div>
-      </div>
-
-      <!-- 자투리 이월 게이지 및 설명 -->
-      <div class="carry-card">
-        <div class="carry-header">
-          <span>🔄 다음 달로 자동 저축(이월)되는 자투리 전력량</span>
-          <span id="carryPercentText">177 / 1,000 kWh (0.18 REC분)</span>
-        </div>
-        <div class="progress-track">
-          <div class="progress-fill" id="carryProgressBar"></div>
-        </div>
-        <div class="carry-desc" id="carryExplainText">
-          이번 달에 <strong>8,000 kWh</strong>는 즉시 <strong>8 REC</strong>로 발급되며, 남은 <strong>177 kWh</strong>는 소멸되지 않고 다음 달 발전량에 합산되어 1,000 kWh가 채워질 때 <strong>추가 1 REC(68,400원)</strong>로 발급됩니다.
-        </div>
+      <!-- REC 번호별 하단 설명 -->
+      <div class="desc-card">
+        <h3>📌 REC 산출 근거 및 정산 핵심 안내</h3>
+        <ul class="num-list">
+          <li class="num-item">
+            <span class="num-badge">1</span>
+            <div class="num-content">
+              <strong>한전 전기요금(SMP) 외 별도 추가 수익:</strong>
+              한국전력(KEPCO)에서 매월 정산받는 기본 전력판매대금(SMP)과는 별개로, 한국에너지공단에서 발급받아 전력거래소 현물시장에 판매하는 <strong>순수 추가 보너스 수익</strong>입니다.
+            </div>
+          </li>
+          <li class="num-item">
+            <span class="num-badge">2</span>
+            <div class="num-content">
+              <strong>전력거래소 OpenAPI 직전 개장일 종가 기준:</strong>
+              공공데이터포털 한국전력거래소 현물시장 API 기준 <strong>직전 개장일(화·목) 종가</strong>를 적용하며, 실제 입금 시에는 <strong>부가가치세(VAT) 10%가 별도로 추가 입금</strong>됩니다.
+            </div>
+          </li>
+          <li class="num-item">
+            <span class="num-badge">3</span>
+            <div class="num-content">
+              <strong>기상청(KMA) 최근 월별 일조시간 통계 기반:</strong>
+              기상청 종관기상관측(ASOS) 전국 평균 일조시간 통계(동절기 3.05h ~ 봄철 4.20h, 연평균 3.60h/일) 및 정남향 실효 발전계수를 적용해 실제 발전량을 추산합니다.
+            </div>
+          </li>
+          <li class="num-item">
+            <span class="num-badge">4</span>
+            <div class="num-content">
+              <strong>1,000 kWh 단위 정수 발급 및 자투리 100% 이월:</strong>
+              가중치 환산 발전량이 <strong>1,000 kWh(=1 MWh)를 채울 때마다 1 REC</strong>씩 발급되며, 1,000 kWh 미만 잔여 자투리는 소멸되지 않고 <strong>다음 달로 100% 자동 이월</strong>되어 합산됩니다.
+            </div>
+          </li>
+        </ul>
       </div>
     </div>
 
-    <!-- 3. 하단 고객 제안용 필수 설명 문구 -->
-    <div class="desc-card">
-      <h3>📌 고객 제안용 핵심 안내 (SMP 별도 추가 수익)</h3>
-      <ul>
-        <li>
-          <strong>한전 전기요금(SMP) 외에 추가로 받는 수익입니다:</strong>
-          매월 한국전력에 전기를 팔아 받는 기본 전력판매대금(SMP)과는 별개로, 한국에너지공단에서 발급받아 한국전력거래소 현물시장(매주 화·목 개장)에 판매하는 <strong>순수 추가 수익</strong>입니다.
-        </li>
-        <li>
-          <strong>가중치(1.5배)는 REC 발급 개수를 늘려줍니다:</strong>
-          건물·창고 지붕 위 태양광은 실제 생산한 전기량에 <strong>1.5배 가중치</strong>를 곱해 인정해 줍니다. 환산 발전량이 <strong>1,000 kWh(=1 MWh)를 채울 때마다 1 REC</strong>씩 발급됩니다.
-        </li>
-        <li>
-          <strong>1,000 kWh 미만의 자투리 발전량은 다음 달로 100% 이월됩니다:</strong>
-          당월에 1,000 kWh 단위를 채우지 못하고 남은 자투리 전력량은 사라지지 않고 다음 달로 자동 이월되어 합산되므로, 손실 없이 전량 현금화됩니다.
-        </li>
-      </ul>
+    <!-- ==========================================
+         [모드 B] SMP 기본수익 계산기 뷰
+         ========================================== -->
+    <div id="viewSmp" style="display:none;">
+      <!-- SMP 월간 수익 카드 -->
+      <div class="card">
+        <div class="card-title">
+          <span id="smpMonthlyTitle">2. [월 기준] 한전 SMP 전력판매 기본수익</span>
+          <span class="sub">1 kWh 단위 전량 현금 정산</span>
+        </div>
+
+        <div class="result-hero theme-smp">
+          <div class="r-label">당월 한전(PPA)에서 입금되는 SMP 기본 전력판매 수익</div>
+          <div class="r-price" id="smpMonthlyCash">698,963 원</div>
+          <div class="r-sub" id="smpMonthlyVat">부가세(10%) 포함 실입금액: 768,859 원 (자투리 이월 없이 당월 100% 정산)</div>
+        </div>
+
+        <div class="stat-grid" style="margin-bottom:0;">
+          <div class="stat-box">
+            <div class="s-title">① 일평균 발전량</div>
+            <div class="s-val" id="smpDailyGen">204.3 kWh</div>
+          </div>
+          <div class="stat-box highlight-blue">
+            <div class="s-title">② 당월 총 발전량</div>
+            <div class="s-val" id="smpMonthlyGen">6,213 kWh</div>
+          </div>
+          <div class="stat-box">
+            <div class="s-title">③ 적용 SMP 기준단가</div>
+            <div class="s-val" id="smpUnitPrice">112.5 원/kWh</div>
+          </div>
+          <div class="stat-box">
+            <div class="s-title">④ 당월 REC 합산 총수익</div>
+            <div class="s-val" id="smpPlusRecTotal" style="color:#16a34a;">1,336,417 원</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SMP 연간 및 장기(1년/5년/10년/20년) 수익 카드 -->
+      <div class="card">
+        <div class="card-title">
+          <span>3. [연 기준] 연간 및 장기 SMP 누적 수익</span>
+          <span class="sub">하단 행에 [SMP + REC 통합 총수익] 포함</span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="period-table">
+            <thead>
+              <tr>
+                <th>구분</th>
+                <th>1년 합계</th>
+                <th>5년 누적</th>
+                <th>10년 누적</th>
+                <th>20년 누적</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>실제 발전량</strong></td>
+                <td id="smpTblGen1">74,556 kWh</td>
+                <td id="smpTblGen5">372,780 kWh</td>
+                <td id="smpTblGen10">745,560 kWh</td>
+                <td id="smpTblGen20">1,491,120 kWh</td>
+              </tr>
+              <tr class="row-strong-smp">
+                <td><strong>SMP 기본수익</strong></td>
+                <td id="smpTblRev1">8,387,550</td>
+                <td id="smpTblRev5">41,937,750</td>
+                <td id="smpTblRev10">83,875,500</td>
+                <td id="smpTblRev20">167,751,000</td>
+              </tr>
+              <tr class="row-strong">
+                <td><strong>SMP+REC 합계</strong></td>
+                <td id="totTblRev1">16,036,995</td>
+                <td id="totTblRev5">80,184,978</td>
+                <td id="totTblRev10">160,369,956</td>
+                <td id="totTblRev20">320,739,912</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- SMP 번호별 하단 설명 -->
+      <div class="desc-card">
+        <h3>📌 SMP(계통한계가격) 산출 근거 및 정산 안내</h3>
+        <ul class="num-list">
+          <li class="num-item">
+            <span class="num-badge">1</span>
+            <div class="num-content">
+              <strong>한국전력공사(KEPCO) PPA 기본 전력판매 수익:</strong>
+              태양광 발전소에서 생산된 전기를 한국전력에 판매하여 매월 안정적으로 입금받는 기본 전력판매대금입니다.
+            </div>
+          </li>
+          <li class="num-item">
+            <span class="num-badge">2</span>
+            <div class="num-content">
+              <strong>이월 없이 매월 1 kWh 단위까지 100% 현금 정산:</strong>
+              1,000 kWh 단위로 끊어서 발급되는 REC와 달리, SMP는 당월 검침된 발전량(kWh) 전체에 단가를 곱해 <strong>매월 전액 현금(부가세 10% 별도 가산)으로 입금</strong>됩니다.
+            </div>
+          </li>
+          <li class="num-item">
+            <span class="num-badge">3</span>
+            <div class="num-content">
+              <strong>기상청(KMA) 월별 일조시간 및 통합 수익 시너지:</strong>
+              기상청 최근 월별 일조시간 통계를 기반으로 산출되었으며, 발전사업주는 <strong>[한전 SMP 기본수익 + 전력거래소 REC 추가수익]</strong> 두 가지를 매월 동시에 수령합니다.
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <!-- 앱 설치 안내 모달 (브라우저 자동설치 미지원 환경 안내) -->
+  <div class="modal-backdrop" id="installModal" onclick="closeInstallModal()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div class="modal-title">📲 바탕화면에 앱 아이콘 설치하기</div>
+      <div class="modal-body" id="installModalDesc">
+        <strong>[안드로이드 / 크롬]</strong><br />
+        브라우저 우측 상단 메뉴(⋮) → <strong>[홈 화면에 추가]</strong> 또는 <strong>[앱 설치]</strong>를 누르면 바탕화면에 앱 아이콘이 생성됩니다.<br /><br />
+        <strong>[아이폰 / 사파리(Safari)]</strong><br />
+        하단 중앙 <strong>공유 버튼(↑)</strong> 터치 → 아래로 내려서 <strong>[홈 화면에 추가]</strong>를 누르면 실제 앱처럼 설치됩니다.<br /><br />
+        <strong>[PC 크롬 / 엣지]</strong><br />
+        주소창 오른쪽 끝의 <strong>[컴퓨터 다운로드 아이콘(📥)]</strong>을 클릭하면 PC 바탕화면에 전용 프로그램으로 설치됩니다.
+      </div>
+      <button type="button" class="modal-close" onclick="closeInstallModal()">확인했습니다</button>
     </div>
   </div>
 
   <script>
-    /**
-     * 기상청(KMA) 최근 종관기상관측(ASOS) 전국 평균 일조/일사 통계 기반
-     * 정남향 고정식 태양광 월별 일평균 유효 발전시간 (3.1h ~ 4.2h, 연평균 3.60h)
-     */
+    // 기상청(KMA) 최근 종관기상관측(ASOS) 통계 기반 정남향 월별 유효 발전시간
     const KMA_MONTHLY_DATA = {
-      0:  { name: "연평균(월평균)", days: 30.42, sunHours: 3.60 },
-      1:  { name: "1월",  days: 31, sunHours: 3.15 },
-      2:  { name: "2월",  days: 28, sunHours: 3.55 },
-      3:  { name: "3월",  days: 31, sunHours: 3.90 },
-      4:  { name: "4월",  days: 30, sunHours: 4.15 },
-      5:  { name: "5월",  days: 31, sunHours: 4.20 },
-      6:  { name: "6월",  days: 30, sunHours: 3.85 },
-      7:  { name: "7월",  days: 31, sunHours: 3.30 },
-      8:  { name: "8월",  days: 31, sunHours: 3.60 },
-      9:  { name: "9월",  days: 30, sunHours: 3.70 },
-      10: { name: "10월", days: 31, sunHours: 3.65 },
-      11: { name: "11월", days: 30, sunHours: 3.15 },
-      12: { name: "12월", days: 31, sunHours: 3.05 }
+      0:  { name: "연평균", days: 30.42, sunHours: 3.60 },
+      1:  { name: "1월",    days: 31,    sunHours: 3.15 },
+      2:  { name: "2월",    days: 28,    sunHours: 3.55 },
+      3:  { name: "3월",    days: 31,    sunHours: 3.90 },
+      4:  { name: "4월",    days: 30,    sunHours: 4.15 },
+      5:  { name: "5월",    days: 31,    sunHours: 4.20 },
+      6:  { name: "6월",    days: 30,    sunHours: 3.85 },
+      7:  { name: "7월",    days: 31,    sunHours: 3.30 },
+      8:  { name: "8월",    days: 31,    sunHours: 3.60 },
+      9:  { name: "9월",    days: 30,    sunHours: 3.70 },
+      10: { name: "10월",   days: 31,    sunHours: 3.65 },
+      11: { name: "11월",   days: 30,    sunHours: 3.15 },
+      12: { name: "12월",   days: 31,    sunHours: 3.05 }
     };
 
-    // 수익분석표(63.7kWp * 3.6h * 30.42일 -> 월 6,213kWh)와 일치하는 정남향 종합 실효 보정계수
+    // 수익분석표(63.7kWp * 3.6h -> 월 6,213kWh, 연 74,556kWh)와 일치하는 정남향 실효 보정계수
     const PERFORMANCE_RATIO = 6213 / (63.7 * 3.6 * 30.4167);
 
-    // 기본 직전 개장일 종가 (전력거래소 12월 17일 목요일 현물시장 실제 종가)
-    let currentClosePrice = 68400;
+    let currentMode = "REC"; // 'REC' or 'SMP'
+    let currentClosePrice = 68400; // 전력거래소 직전 종가 (원/REC)
+    let currentSmpPrice = 112.5;   // SMP 기준단가 (원/kWh)
+    let savedRecDate = "12/17";
 
-    function toggleApiPanel() {
-      document.getElementById("apiPanel").classList.toggle("active");
-    }
+    // 상단 메뉴 탭 전환 (REC <-> SMP)
+    function switchMode(mode) {
+      currentMode = mode;
+      const btnRec = document.getElementById("tabBtnRec");
+      const btnSmp = document.getElementById("tabBtnSmp");
+      const viewRec = document.getElementById("viewRec");
+      const viewSmp = document.getElementById("viewSmp");
+      const liveDot = document.getElementById("liveDot");
 
-    function updateManualPrice() {
-      const val = parseFloat(document.getElementById("manualPriceInput").value) || 0;
-      currentClosePrice = val;
-      document.getElementById("closePriceDisplay").textContent = val.toLocaleString("ko-KR") + "원";
+      if (mode === "REC") {
+        btnRec.className = "nav-tab active-rec";
+        btnSmp.className = "nav-tab";
+        viewRec.style.display = "block";
+        viewSmp.style.display = "none";
+        liveDot.style.background = "#16a34a";
+      } else {
+        btnRec.className = "nav-tab";
+        btnSmp.className = "nav-tab active-smp";
+        viewRec.style.display = "none";
+        viewSmp.style.display = "block";
+        liveDot.style.background = "#2563eb";
+      }
+      updateTickerHeader();
       calculate();
     }
 
-    /**
-     * 공공데이터포털 한국전력거래소_REC 현물시장 정보 OpenAPI 실시간 호출
-     * Endpoint: https://apis.data.go.kr/B552115/RecMarketInfo2/getRecMarketInfo2
-     */
+    function updateTickerHeader() {
+      const titleEl = document.getElementById("tickerTitleText");
+      const priceEl = document.getElementById("tickerPriceText");
+      if (currentMode === "REC") {
+        titleEl.textContent = `전력거래소 직전 개장일(${savedRecDate}) 종가`;
+        priceEl.textContent = `${currentClosePrice.toLocaleString("ko-KR")}원 / REC`;
+        priceEl.style.color = "#16a34a";
+      } else {
+        titleEl.textContent = `한국전력(PPA) SMP 적용 기준단가`;
+        priceEl.textContent = `${currentSmpPrice.toFixed(1)}원 / kWh`;
+        priceEl.style.color = "#2563eb";
+      }
+    }
+
+    // 시크릿 3연속 터치 시 관리자 패널 오픈
+    let tapCount = 0;
+    let tapTimer = null;
+    function handleSecretTap() {
+      tapCount++;
+      clearTimeout(tapTimer);
+      if (tapCount >= 3) {
+        tapCount = 0;
+        document.getElementById("apiPanel").classList.toggle("active");
+      } else {
+        tapTimer = setTimeout(() => { tapCount = 0; }, 600);
+      }
+    }
+
+    function updateManualPrices() {
+      currentClosePrice = parseFloat(document.getElementById("manualRecInput").value) || 0;
+      currentSmpPrice = parseFloat(document.getElementById("manualSmpInput").value) || 0;
+      localStorage.setItem("saved_rec_price", String(currentClosePrice));
+      localStorage.setItem("saved_smp_price", String(currentSmpPrice));
+      updateTickerHeader();
+      calculate();
+    }
+
     async function fetchLiveRecPrice() {
       const apiKey = document.getElementById("apiKeyInput").value.trim();
       const statusEl = document.getElementById("apiStatusMsg");
 
       if (!apiKey) {
-        statusEl.textContent = "⚠️ 공공데이터포털 서비스키를 입력해 주세요.";
+        statusEl.textContent = "⚠️ 공공데이터포털 일반 인증키를 입력해 주세요.";
         return;
       }
-
-      statusEl.textContent = "⏳ 전력거래소 서버에서 최신 개장일 종가를 조회 중입니다...";
+      localStorage.setItem("saved_kpx_api_key", apiKey);
+      statusEl.textContent = "⏳ 전력거래소 서버에서 최신 종가를 조회 중입니다...";
 
       try {
         const url = `https://apis.data.go.kr/B552115/RecMarketInfo2/getRecMarketInfo2?serviceKey=${encodeURIComponent(apiKey)}&pageNo=1&numOfRows=1&dataType=json`;
         const res = await fetch(url);
         const data = await res.json();
-
         const item = data?.response?.body?.items?.item?.[0] || data?.response?.body?.items?.item;
+
         if (item && item.clsPrc) {
           currentClosePrice = parseInt(item.clsPrc, 10);
           const bzDate = String(item.bzDd || "");
-          const formattedDate = bzDate.length === 8
-            ? `${bzDate.slice(4, 6)}/${bzDate.slice(6, 8)}`
-            : "최신";
+          savedRecDate = bzDate.length === 8 ? `${bzDate.slice(4, 6)}/${bzDate.slice(6, 8)}` : "최신";
 
-          document.getElementById("manualPriceInput").value = currentClosePrice;
-          document.getElementById("closePriceDisplay").textContent = currentClosePrice.toLocaleString("ko-KR") + "원";
-          document.getElementById("closeDateText").textContent = `전력거래소 직전 개장일(${formattedDate}) 종가`;
+          document.getElementById("manualRecInput").value = currentClosePrice;
+          localStorage.setItem("saved_rec_price", String(currentClosePrice));
+          localStorage.setItem("saved_rec_date", savedRecDate);
           statusEl.textContent = `✅ 연동 완료: 거래일 ${bzDate} 종가 ${currentClosePrice.toLocaleString("ko-KR")}원 적용됨`;
+          updateTickerHeader();
           calculate();
         } else {
-          statusEl.textContent = "⚠️ 응답 데이터에서 종가(clsPrc)를 찾지 못했습니다. 키 승인 상태를 확인하세요.";
+          statusEl.textContent = "⚠️ 종가(clsPrc) 데이터를 찾지 못했습니다.";
         }
       } catch (err) {
-        statusEl.textContent = "⚠️ API 호출 실패 (서비스키 또는 네트워크 확인). 우측 입력창에서 수동 수정도 가능합니다.";
+        statusEl.textContent = "⚠️ API 호출 실패. 수동 단가 입력칸에서 직접 변경 가능합니다.";
       }
     }
 
@@ -602,50 +1137,200 @@
       const monthKey = parseInt(document.getElementById("monthSelect").value, 10);
       const weight = parseFloat(document.getElementById("weightSelect").value) || 1.5;
 
-      const mInfo = KMA_MONTHLY_DATA[monthKey];
+      const mInfo = KMA_MONTHLY_DATA[monthKey] || KMA_MONTHLY_DATA[0];
 
-      // 기상청 안내 바 업데이트
-      document.getElementById("kmaLabel").textContent = `🌤️ 기상청 최근 통계 기준 ${mInfo.name} 발전시간`;
+      // 기상청 배너
+      document.getElementById("kmaLabel").textContent = `🌤️ 기상청 최근 통계 기준 [${mInfo.name}] 발전시간`;
       document.getElementById("kmaSunHours").textContent = `일 ${mInfo.sunHours.toFixed(2)} 시간 (월 ${mInfo.days}일)`;
 
-      // 1. 해당 월 실제 발전량 (kWh)
+      // 1. 당월 발전량 및 일평균 발전량
       const monthlyGenKwh = kwp * mInfo.sunHours * mInfo.days * PERFORMANCE_RATIO;
+      const dailyGenKwh = monthlyGenKwh / mInfo.days;
 
-      // 2. 가중치 적용 환산 발전량 (kWh)
+      // 2. 연간 발전량 (연평균 3.60h * 365일 기준)
+      const annualGenKwh = kwp * 3.60 * 365 * PERFORMANCE_RATIO;
+      const annualWeightedKwh = annualGenKwh * weight;
+
+      // ----- [A] REC 계산 (월간 & 연간) -----
       const weightedKwh = monthlyGenKwh * weight;
-
-      // 3. 당월 실제 발급되는 REC 정수 개수 (1,000kWh 단위) 및 이월 자투리 (kWh)
       const issuedRec = Math.floor(weightedKwh / 1000);
       const carryOverKwh = Math.round(weightedKwh % 1000);
       const carryOverRec = (weightedKwh % 1000) / 1000;
 
-      // 4. 수익 계산 (당월 즉시 발급분 현금 vs 이월분 적립 가치)
-      const immediateCash = issuedRec * currentClosePrice;
-      const immediateCashWithVat = Math.round(immediateCash * 1.1);
-      const carryOverValue = Math.round(carryOverRec * currentClosePrice);
+      const recImmediateCash = issuedRec * currentClosePrice;
+      const recImmediateVat = Math.round(recImmediateCash * 1.1);
+      const recCarryValue = Math.round(carryOverRec * currentClosePrice);
 
-      // 화면 반영
-      document.getElementById("resGenKwh").textContent = `${Math.round(monthlyGenKwh).toLocaleString("ko-KR")} kWh`;
-      document.getElementById("resWeightedKwh").textContent = `${Math.round(weightedKwh).toLocaleString("ko-KR")} kWh`;
-      document.getElementById("resIssuedRec").textContent = `${issuedRec.toLocaleString("ko-KR")} 개 (REC)`;
-      document.getElementById("resCarryKwh").textContent = `${carryOverKwh.toLocaleString("ko-KR")} kWh`;
+      document.getElementById("recMonthlyTitle").textContent = `2. [${mInfo.name}] REC 발생 및 추가 판매수익`;
+      document.getElementById("recMonthlyCash").textContent = `${recImmediateCash.toLocaleString("ko-KR")} 원`;
+      document.getElementById("recMonthlyVat").textContent =
+        `부가세(10%) 포함 실입금액: ${recImmediateVat.toLocaleString("ko-KR")} 원 (이월 적립가치 +${recCarryValue.toLocaleString("ko-KR")}원 별도)`;
 
-      document.getElementById("monthlyCashRevenue").textContent = `${immediateCash.toLocaleString("ko-KR")} 원`;
-      document.getElementById("monthlyVatText").textContent =
-        `부가세(10%) 포함 실입금액: ${immediateCashWithVat.toLocaleString("ko-KR")} 원 (이월 적립가치 +${carryOverValue.toLocaleString("ko-KR")}원 별도)`;
+      document.getElementById("recGenKwh").textContent = `${Math.round(monthlyGenKwh).toLocaleString("ko-KR")} kWh`;
+      document.getElementById("recWeightedKwh").textContent = `${Math.round(weightedKwh).toLocaleString("ko-KR")} kWh`;
+      document.getElementById("recIssuedCount").textContent = `${issuedRec.toLocaleString("ko-KR")} 개 (REC)`;
+      document.getElementById("recCarryKwh").textContent = `${carryOverKwh.toLocaleString("ko-KR")} kWh`;
 
-      // 프로그레스 바 및 이월 설명 업데이트
       const pct = Math.min(100, Math.round((carryOverKwh / 1000) * 100));
-      document.getElementById("carryProgressBar").style.width = `${pct}%`;
-      document.getElementById("carryPercentText").textContent =
+      document.getElementById("recCarryBar").style.width = `${pct}%`;
+      document.getElementById("recCarryPercent").textContent =
         `${carryOverKwh.toLocaleString("ko-KR")} / 1,000 kWh (${carryOverRec.toFixed(2)} REC분)`;
+      document.getElementById("recCarryExplain").innerHTML =
+        `당월 환산량 중 <strong>${(issuedRec * 1000).toLocaleString("ko-KR")} kWh</strong>는 즉시 <strong>${issuedRec} REC</strong>로 발급되어 현금화되며, 남은 자투리 <strong>${carryOverKwh.toLocaleString("ko-KR")} kWh(약 ${recCarryValue.toLocaleString("ko-KR")}원 상당)</strong>는 소멸되지 않고 다음 달로 자동 이월됩니다.`;
 
-      document.getElementById("carryExplainText").innerHTML =
-        `이번 달 환산량 중 <strong>${(issuedRec * 1000).toLocaleString("ko-KR")} kWh</strong>는 즉시 <strong>${issuedRec} REC</strong>로 발급되어 판매 가능하며, 남은 자투리 <strong>${carryOverKwh.toLocaleString("ko-KR")} kWh(약 ${carryOverValue.toLocaleString("ko-KR")}원 상당)</strong>는 사라지지 않고 다음 달로 자동 이월됩니다.`;
+      // REC 연간/장기 테이블
+      const yearRecInt = Math.floor(annualWeightedKwh / 1000);
+      const yearRecRem = Math.round(annualWeightedKwh % 1000);
+      const annualRecRev = (annualWeightedKwh / 1000) * currentClosePrice;
+
+      document.getElementById("recYearGen").textContent = `${Math.round(annualGenKwh).toLocaleString("ko-KR")} kWh`;
+      document.getElementById("recYearCount").textContent = `총 ${yearRecInt.toLocaleString("ko-KR")} 개 (+${yearRecRem}kWh)`;
+
+      document.getElementById("recTblGen1").textContent = `${Math.round(annualWeightedKwh).toLocaleString("ko-KR")}`;
+      document.getElementById("recTblGen5").textContent = `${Math.round(annualWeightedKwh * 5).toLocaleString("ko-KR")}`;
+      document.getElementById("recTblGen10").textContent = `${Math.round(annualWeightedKwh * 10).toLocaleString("ko-KR")}`;
+      document.getElementById("recTblGen20").textContent = `${Math.round(annualWeightedKwh * 20).toLocaleString("ko-KR")}`;
+
+      document.getElementById("recTblCnt1").textContent = `${Math.floor(annualWeightedKwh / 1000).toLocaleString("ko-KR")} 개`;
+      document.getElementById("recTblCnt5").textContent = `${Math.floor((annualWeightedKwh * 5) / 1000).toLocaleString("ko-KR")} 개`;
+      document.getElementById("recTblCnt10").textContent = `${Math.floor((annualWeightedKwh * 10) / 1000).toLocaleString("ko-KR")} 개`;
+      document.getElementById("recTblCnt20").textContent = `${Math.floor((annualWeightedKwh * 20) / 1000).toLocaleString("ko-KR")} 개`;
+
+      document.getElementById("recTblRev1").textContent = `${Math.round(annualRecRev).toLocaleString("ko-KR")}`;
+      document.getElementById("recTblRev5").textContent = `${Math.round(annualRecRev * 5).toLocaleString("ko-KR")}`;
+      document.getElementById("recTblRev10").textContent = `${Math.round(annualRecRev * 10).toLocaleString("ko-KR")}`;
+      document.getElementById("recTblRev20").textContent = `${Math.round(annualRecRev * 20).toLocaleString("ko-KR")}`;
+
+      // ----- [B] SMP 계산 (월간 & 연간) -----
+      const smpMonthlyCash = Math.round(monthlyGenKwh * currentSmpPrice);
+      const smpMonthlyVat = Math.round(smpMonthlyCash * 1.1);
+      const monthlyTotalWithRec = Math.round(smpMonthlyCash + (weightedKwh / 1000) * currentClosePrice);
+
+      document.getElementById("smpMonthlyTitle").textContent = `2. [${mInfo.name}] 한전 SMP 전력판매 기본수익`;
+      document.getElementById("smpMonthlyCash").textContent = `${smpMonthlyCash.toLocaleString("ko-KR")} 원`;
+      document.getElementById("smpMonthlyVat").textContent =
+        `부가세(10%) 포함 실입금액: ${smpMonthlyVat.toLocaleString("ko-KR")} 원 (당월 발전량 100% 현금 정산)`;
+
+      document.getElementById("smpDailyGen").textContent = `${dailyGenKwh.toFixed(1)} kWh`;
+      document.getElementById("smpMonthlyGen").textContent = `${Math.round(monthlyGenKwh).toLocaleString("ko-KR")} kWh`;
+      document.getElementById("smpUnitPrice").textContent = `${currentSmpPrice.toFixed(1)} 원/kWh`;
+      document.getElementById("smpPlusRecTotal").textContent = `${monthlyTotalWithRec.toLocaleString("ko-KR")} 원`;
+
+      const annualSmpRev = annualGenKwh * currentSmpPrice;
+      const annualTotRev = annualSmpRev + annualRecRev;
+
+      document.getElementById("smpTblGen1").textContent = `${Math.round(annualGenKwh).toLocaleString("ko-KR")}`;
+      document.getElementById("smpTblGen5").textContent = `${Math.round(annualGenKwh * 5).toLocaleString("ko-KR")}`;
+      document.getElementById("smpTblGen10").textContent = `${Math.round(annualGenKwh * 10).toLocaleString("ko-KR")}`;
+      document.getElementById("smpTblGen20").textContent = `${Math.round(annualGenKwh * 20).toLocaleString("ko-KR")}`;
+
+      document.getElementById("smpTblRev1").textContent = `${Math.round(annualSmpRev).toLocaleString("ko-KR")}`;
+      document.getElementById("smpTblRev5").textContent = `${Math.round(annualSmpRev * 5).toLocaleString("ko-KR")}`;
+      document.getElementById("smpTblRev10").textContent = `${Math.round(annualSmpRev * 10).toLocaleString("ko-KR")}`;
+      document.getElementById("smpTblRev20").textContent = `${Math.round(annualSmpRev * 20).toLocaleString("ko-KR")}`;
+
+      document.getElementById("totTblRev1").textContent = `${Math.round(annualTotRev).toLocaleString("ko-KR")}`;
+      document.getElementById("totTblRev5").textContent = `${Math.round(annualTotRev * 5).toLocaleString("ko-KR")}`;
+      document.getElementById("totTblRev10").textContent = `${Math.round(annualTotRev * 10).toLocaleString("ko-KR")}`;
+      document.getElementById("totTblRev20").textContent = `${Math.round(annualTotRev * 20).toLocaleString("ko-KR")}`;
     }
 
-    // 초기 실행
-    window.addEventListener("DOMContentLoaded", calculate);
+    // ----- [C] PWA 앱 아이콘 생성 및 PC/모바일 바탕화면 설치 기능 -----
+    let deferredInstallPrompt = null;
+
+    function setupPwaAssets() {
+      // Canvas로 고해상도 앱 아이콘(512x512) 동적 생성
+      const canvas = document.createElement("canvas");
+      canvas.width = 512;
+      canvas.height = 512;
+      const ctx = canvas.getContext("2d");
+
+      // 배경 그라데이션
+      const grad = ctx.createLinearGradient(0, 0, 512, 512);
+      grad.addColorStop(0, "#0f172a");
+      grad.addColorStop(1, "#1e3a8a");
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.roundRect(0, 0, 512, 512, 110);
+      ctx.fill();
+
+      // 태양 심볼
+      ctx.fillStyle = "#fde047";
+      ctx.beginPath();
+      ctx.arc(256, 195, 76, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 하단 REC 텍스트
+      ctx.fillStyle = "#4ade80";
+      ctx.font = "900 105px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("REC", 256, 405);
+
+      const iconDataUrl = canvas.toDataURL("image/png");
+      document.getElementById("faviconLink").href = iconDataUrl;
+      document.getElementById("appleTouchIconLink").href = iconDataUrl;
+
+      // Web App Manifest 동적 연결
+      const manifestObj = {
+        name: "태양광 발전수익 계산기 (REC·SMP)",
+        short_name: "태양광계산기",
+        start_url: window.location.href,
+        display: "standalone",
+        background_color: "#0f172a",
+        theme_color: "#0f172a",
+        icons: [
+          { src: iconDataUrl, sizes: "512x512", type: "image/png", purpose: "any maskable" }
+        ]
+      };
+      const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
+      document.getElementById("manifestLink").href = URL.createObjectURL(manifestBlob);
+    }
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+    });
+
+    async function triggerInstallApp() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+      } else {
+        document.getElementById("installModal").classList.add("show");
+      }
+    }
+
+    function closeInstallModal() {
+      document.getElementById("installModal").classList.remove("show");
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      setupPwaAssets();
+
+      const savedRec = localStorage.getItem("saved_rec_price");
+      const savedSmp = localStorage.getItem("saved_smp_price");
+      const savedDate = localStorage.getItem("saved_rec_date");
+      const savedKey = localStorage.getItem("saved_kpx_api_key");
+
+      if (savedRec) {
+        currentClosePrice = parseFloat(savedRec);
+        document.getElementById("manualRecInput").value = currentClosePrice;
+      }
+      if (savedSmp) {
+        currentSmpPrice = parseFloat(savedSmp);
+        document.getElementById("manualSmpInput").value = currentSmpPrice;
+      }
+      if (savedDate) {
+        savedRecDate = savedDate;
+      }
+      if (savedKey) {
+        document.getElementById("apiKeyInput").value = savedKey;
+        fetchLiveRecPrice();
+      }
+      updateTickerHeader();
+      calculate();
+    });
   </script>
 </body>
 </html>
